@@ -1,5 +1,4 @@
 import java.util.Scanner;
-
 public class ProyectoBimestralFinal {
     public static void main(String[] args) {
         //DECLARACION DE VARIABLES
@@ -96,6 +95,7 @@ public class ProyectoBimestralFinal {
                     omitidasDia += 1;
                 }
             }
+            
          }
     }
 }
