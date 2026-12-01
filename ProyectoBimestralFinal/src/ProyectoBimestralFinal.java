@@ -94,8 +94,22 @@ public class ProyectoBimestralFinal {
                     totalComidasOmi += 1;
                     omitidasDia += 1;
                 }
+                if (momento == 1 && condicionComida == 1)
+                    totalDesayunos += 1;
+                if (momento == 2 && condicionComida == 1)
+                    totalAlmuerzos += 1;
+                if (momento == 3 && condicionComida == 1)
+                    totalCenas += 1;
+            }
+            System.out.println("-RESUMEN DIARIO-");
+            System.out.println(" Comidas realizadas: " + realizadasDia);
+            System.out.println(" Comidas omitidas: " + omitidasDia);
+            System.out.println("  ");
+            if (realizadasDia == 3)
+                diasCompletos += 1;
+        }
             }
             
-         }
     }
-}
+    
+
