@@ -6,12 +6,13 @@ public class ProyectoBimestralFinal {
         int dia, momento, condicionComida, tipo, totalComidasOmi = 0; 
         int frutas = 0, cereales = 0, carnes = 0, otros = 0, totalDesayunos = 0,
                 totalAlmuerzos = 0, totalCenas = 0, comidasDia = 0, 
-                diasCompletos = 0;
+                diasCompletos = 0, realizadasDia = 0, omitidasDia = 0;
         double promedio, porcentaje, totalComidasReali = 0;
         String nombreMomento = null, nombreDia = null;
         //INICIO PROCESO
         for (int i = 1; i <= 7; i++) { //INICIO CICLO PARA CADA DIA
             dia = i;
+            comidasDia = 0;
             switch (dia) {
                 case 1:
                     nombreDia = "LUNES";
@@ -36,8 +37,6 @@ public class ProyectoBimestralFinal {
                     break;
             }
             System.out.println("---- DIA " + nombreDia + " ----");
-            int realizadasDia = 0;
-            int omitidasDia = 0;
             for (int j = 1; j <= 3; j++) {//INICIO CICLO PARA MOMENTO DEL DIA
                 momento = j;
                 switch (momento) {
@@ -101,6 +100,7 @@ public class ProyectoBimestralFinal {
                 if (momento == 3 && condicionComida == 1)
                     totalCenas += 1;
             }
+            realizadasDia = comidasDia;
             System.out.println("-RESUMEN DIARIO-");
             System.out.println(" Comidas realizadas: " + realizadasDia);
             System.out.println(" Comidas omitidas: " + omitidasDia);
@@ -110,18 +110,12 @@ public class ProyectoBimestralFinal {
         }
         promedio = totalComidasReali / 7;
         porcentaje = (totalComidasReali * 100) / 21;
-        System.out.println("---- RESUMEN SEMANAL ----");
-        System.out.println("Comidas realizadas en la semana: " + totalComidasReali);
-        System.out.println("Cantidad de desayunos: " + totalDesayunos);
-        System.out.println("Cantidad de almuerzos: " + totalAlmuerzos);
-        System.out.println("Cantidad de cenas: " + totalCenas);
-        System.out.println("Comidas omitidas: " + totalComidasOmi);
-        System.out.println("Frutas y verduras consumidas: " + frutas);
-        System.out.println("Cereales y tuberculos: " + cereales);
-        System.out.println("Carnes, huevos y legumbres: " + carnes);
-        System.out.println("Otros consumidos: " + otros);
-        System.out.println("Promedio de comidas diarias: " + promedio);
-        System.out.println("Porcentaje de comidas en la semana: " + porcentaje);
-        System.out.println("Dias que completaste las tres comidas: " + diasCompletos);
-    }           
+        System.out.printf("---- RESUMEN SEMANAL ----\nComidas realizadas en la semana: %.0f\n"
+                + "Cantidad de desayunos: %d\nCantidad de almuerzos: %d\nCantidad de cenas: %d\n"
+                + "Comidas omitidas: %d\nFrutas y verduras consumidas: %d\nCereales y tuberculos: %d\n"
+                + "Carnes, huevos y legumbres: %d\nOtros consumidos: %d\nPromedio de comidas diarias: %.2f\n"
+                + "Porcentaje de comidas en la semana: %.2f\nDias que completaste las tres comidas: %d\n",
+                totalComidasReali, totalDesayunos, totalAlmuerzos, totalCenas, totalComidasOmi, frutas, cereales, carnes, otros,
+                promedio, porcentaje, diasCompletos);
+    }
 }
