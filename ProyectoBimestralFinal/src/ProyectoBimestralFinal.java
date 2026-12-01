@@ -60,8 +60,8 @@ public class ProyectoBimestralFinal {
                     condicionComida = tcl.nextInt();
                 }
                 if (condicionComida == 1){
-                    totalComidasReali +=1;
-                    comidasDia +=1;
+                    totalComidasReali++;
+                    comidasDia++;
                     System.out.println("Que tipo de comida predomino?");
                     System.out.println("  1. Frutas y vegetales");
                     System.out.println("  2. Cereales y tuberculos");
@@ -125,5 +125,3 @@ public class ProyectoBimestralFinal {
         System.out.println("Dias que completaste las tres comidas: " + diasCompletos);
     }           
 }
-    
-
