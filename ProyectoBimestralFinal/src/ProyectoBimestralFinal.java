@@ -108,8 +108,22 @@ public class ProyectoBimestralFinal {
             if (realizadasDia == 3)
                 diasCompletos += 1;
         }
-            }
-            
-    }
+        promedio = totalComidasReali / 7;
+        porcentaje = (totalComidasReali * 100) / 21;
+        System.out.println("---- RESUMEN SEMANAL ----");
+        System.out.println("Comidas realizadas en la semana: " + totalComidasReali);
+        System.out.println("Cantidad de desayunos: " + totalDesayunos);
+        System.out.println("Cantidad de almuerzos: " + totalAlmuerzos);
+        System.out.println("Cantidad de cenas: " + totalCenas);
+        System.out.println("Comidas omitidas: " + totalComidasOmi);
+        System.out.println("Frutas y verduras consumidas: " + frutas);
+        System.out.println("Cereales y tuberculos: " + cereales);
+        System.out.println("Carnes, huevos y legumbres: " + carnes);
+        System.out.println("Otros consumidos: " + otros);
+        System.out.println("Promedio de comidas diarias: " + promedio);
+        System.out.println("Porcentaje de comidas en la semana: " + porcentaje);
+        System.out.println("Dias que completaste las tres comidas: " + diasCompletos);
+    }           
+}
     
 
