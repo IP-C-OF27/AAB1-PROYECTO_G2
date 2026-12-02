@@ -3,16 +3,14 @@ public class ProyectoBimestralFinal {
     public static void main(String[] args) {
         //DECLARACION DE VARIABLES
         Scanner tcl = new Scanner(System.in);
-        int dia, momento, condicionComida, tipo, totalComidasOmi = 0; 
-        int frutas = 0, cereales = 0, carnes = 0, otros = 0, totalDesayunos = 0,
-                totalAlmuerzos = 0, totalCenas = 0, comidasDia = 0, 
-                diasCompletos = 0, realizadasDia = 0, omitidasDia = 0;
+        int dia, momento, condicionComida, tipo, totalComidasOmi = 0, 
+                frutas = 0, cereales = 0, carnes = 0, otros = 0, totalDesayunos 
+                = 0, totalAlmuerzos = 0, totalCenas = 0, diasCompletos = 0;
         double promedio, porcentaje, totalComidasReali = 0;
         String nombreMomento = null, nombreDia = null;
         //INICIO PROCESO
-        for (int i = 1; i <= 7; i++) { //INICIO CICLO PARA CADA DIA
+        for (int i = 1; i <= 7; i++) { //Inicio ciclo para cada dia
             dia = i;
-            comidasDia = 0;
             switch (dia) {
                 case 1:
                     nombreDia = "LUNES";
@@ -37,7 +35,10 @@ public class ProyectoBimestralFinal {
                     break;
             }
             System.out.println("---- DIA " + nombreDia + " ----");
-            for (int j = 1; j <= 3; j++) {//INICIO CICLO PARA MOMENTO DEL DIA
+            int realizadasDia = 0; 
+            int omitidasDia = 0;
+            //Inicio ciclo para momentos del dia
+            for (int j = 1; j <= 3; j++) {
                 momento = j;
                 switch (momento) {
                     case 1:
@@ -50,17 +51,19 @@ public class ProyectoBimestralFinal {
                         nombreMomento = "cena";
                         break;
                 }
-                System.out.print("Completaste tu " + nombreMomento + "? (1= "
+                System.out.print("- Completaste tu " + nombreMomento + "? (1= "
                         + "Si, 2= No): ");
                 condicionComida = tcl.nextInt();
+                System.out.println(" ");
                 while (condicionComida != 1 && condicionComida != 2){
-                    System.out.print("Ingrese una de las opciones (1= Si, 2"
-                            + "= No):");
+                    System.out.print("Asegurese de ingresar una de las opciones "
+                            + "(1= Si, 2= No):");
                     condicionComida = tcl.nextInt();
+                    System.out.println(" ");
                 }
                 if (condicionComida == 1){
-                    totalComidasReali++;
-                    comidasDia++;
+                    totalComidasReali+=1;
+                    realizadasDia+=1;
                     System.out.println("Que tipo de comida predomino?");
                     System.out.println("  1. Frutas y vegetales");
                     System.out.println("  2. Cereales y tuberculos");
@@ -69,8 +72,8 @@ public class ProyectoBimestralFinal {
                     System.out.print("Ingrese el numero de su respuesta: ");
                     tipo = tcl.nextInt();
                     while (tipo<1 || tipo>4){
-                        System.out.print("Ingrese una de las opciones (1, 2 ,"
-                                + "3 o 4):");
+                        System.out.print("Asegurese de ingresar una de las "
+                                + "opciones (1, 2 ,3 o 4): ");
                         tipo = tcl.nextInt();
                     }
                     switch (tipo) {
@@ -88,9 +91,10 @@ public class ProyectoBimestralFinal {
                             break;
                     }
                     System.out.println("Se ha registrado tu " + nombreMomento);
+                    System.out.println(" ");
                 }
                 else {
-                    totalComidasOmi += 1;
+                    totalComidasOmi +=1;
                     omitidasDia += 1;
                 }
                 if (momento == 1 && condicionComida == 1)
@@ -99,23 +103,228 @@ public class ProyectoBimestralFinal {
                     totalAlmuerzos += 1;
                 if (momento == 3 && condicionComida == 1)
                     totalCenas += 1;
-            }
-            realizadasDia = comidasDia;
-            System.out.println("-RESUMEN DIARIO-");
+            }//Fin ciclo de tres momentos
+            System.out.println("- RESUMEN DIARIO -");
             System.out.println(" Comidas realizadas: " + realizadasDia);
             System.out.println(" Comidas omitidas: " + omitidasDia);
             System.out.println("  ");
             if (realizadasDia == 3)
                 diasCompletos += 1;
-        }
+        }//Fin ciclo para cada dia
         promedio = totalComidasReali / 7;
-        porcentaje = (totalComidasReali * 100) / 21;
-        System.out.printf("---- RESUMEN SEMANAL ----\nComidas realizadas en la semana: %.0f\n"
-                + "Cantidad de desayunos: %d\nCantidad de almuerzos: %d\nCantidad de cenas: %d\n"
-                + "Comidas omitidas: %d\nFrutas y verduras consumidas: %d\nCereales y tuberculos: %d\n"
-                + "Carnes, huevos y legumbres: %d\nOtros consumidos: %d\nPromedio de comidas diarias: %.2f\n"
-                + "Porcentaje de comidas en la semana: %.2f\nDias que completaste las tres comidas: %d\n",
-                totalComidasReali, totalDesayunos, totalAlmuerzos, totalCenas, totalComidasOmi, frutas, cereales, carnes, otros,
+        porcentaje = (totalComidasReali * 100) / 21;//FIN PROCESO
+        //SALIDAS
+        System.out.printf("---- RESUMEN SEMANAL ----\nComidas realizadas en "
+                + "la semana: %.0f\n"
+                + "Cantidad de desayunos: %d\nCantidad de almuerzos: "
+                + "%d\nCantidad de cenas: %d\n"
+                + "Comidas omitidas en la semana: %d\nFrutas y verduras "
+                + "consumidas: %d\nCereales y tuberculos consumidos: %d\n"
+                + "Carnes, huevos y legumbres consumidos: %d\nOtros consumidos: "
+                + "%d\nPromedio de comidas diarias: %.2f\n"
+                + "Porcentaje de comidas en la semana: %.2f\nDias que "
+                + "completaste las tres comidas: %d\n",
+                totalComidasReali, totalDesayunos, totalAlmuerzos, totalCenas, 
+                totalComidasOmi, frutas, cereales, carnes, otros,
                 promedio, porcentaje, diasCompletos);
     }
 }
+/***
+EVIDENCIA DEL RUN
+* run-single:
+---- DIA LUNES ----
+- Completaste tu desayuno? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 1
+Se ha registrado tu desayuno
+ 
+- Completaste tu almuerzo? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 3
+Se ha registrado tu almuerzo
+ 
+- Completaste tu cena? (1= Si, 2= No): 2
+ 
+-RESUMEN DIARIO-
+ Comidas realizadas: 2
+ Comidas omitidas: 1
+  
+---- DIA MARTES ----
+- Completaste tu desayuno? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 3
+Se ha registrado tu desayuno
+ 
+- Completaste tu almuerzo? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 3
+Se ha registrado tu almuerzo
+ 
+- Completaste tu cena? (1= Si, 2= No): 2
+ 
+-RESUMEN DIARIO-
+ Comidas realizadas: 2
+ Comidas omitidas: 1
+  
+---- DIA MIERCOLES ----
+- Completaste tu desayuno? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 2
+Se ha registrado tu desayuno
+ 
+- Completaste tu almuerzo? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 3
+Se ha registrado tu almuerzo
+ 
+- Completaste tu cena? (1= Si, 2= No): 2
+ 
+-RESUMEN DIARIO-
+ Comidas realizadas: 2
+ Comidas omitidas: 1
+  
+---- DIA JUEVES ----
+- Completaste tu desayuno? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 3
+Se ha registrado tu desayuno
+ 
+- Completaste tu almuerzo? (1= Si, 2= No): 2
+ 
+- Completaste tu cena? (1= Si, 2= No): 2
+ 
+-RESUMEN DIARIO-
+ Comidas realizadas: 1
+ Comidas omitidas: 2
+  
+---- DIA VIERNES ----
+- Completaste tu desayuno? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 1
+Se ha registrado tu desayuno
+ 
+- Completaste tu almuerzo? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 4
+Se ha registrado tu almuerzo
+ 
+- Completaste tu cena? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 2
+Se ha registrado tu cena
+ 
+-RESUMEN DIARIO-
+ Comidas realizadas: 3
+ Comidas omitidas: 0
+  
+---- DIA SABADO ----
+- Completaste tu desayuno? (1= Si, 2= No): 2
+ 
+- Completaste tu almuerzo? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 3
+Se ha registrado tu almuerzo
+ 
+- Completaste tu cena? (1= Si, 2= No): 2
+ 
+-RESUMEN DIARIO-
+ Comidas realizadas: 1
+ Comidas omitidas: 2
+  
+---- DIA DOMINGO ----
+- Completaste tu desayuno? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 1
+Se ha registrado tu desayuno
+ 
+- Completaste tu almuerzo? (1= Si, 2= No): 2
+ 
+- Completaste tu cena? (1= Si, 2= No): 1
+ 
+Que tipo de comida predomino?
+  1. Frutas y vegetales
+  2. Cereales y tuberculos
+  3. Carne, huevos y legumbres
+  4. Otros
+Ingrese el numero de su respuesta: 4
+Se ha registrado tu cena
+ 
+-RESUMEN DIARIO-
+ Comidas realizadas: 2
+ Comidas omitidas: 1
+  
+---- RESUMEN SEMANAL ----
+Comidas realizadas en la semana: 13
+Cantidad de desayunos: 6
+Cantidad de almuerzos: 5
+Cantidad de cenas: 2
+Comidas omitidas en la semana: 8
+Frutas y verduras consumidas: 3
+Cereales y tuberculos consumidos: 2
+Carnes, huevos y legumbres consumidos: 6
+Otros consumidos: 2
+Promedio de comidas diarias: 1.86
+Porcentaje de comidas en la semana: 61.90
+Dias que completaste las tres comidas: 1
+BUILD SUCCESSFUL (total time: 2 minutes 51 seconds)
+*/
