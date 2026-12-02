@@ -9,8 +9,8 @@ public class ProyectoBimestralFinal {
         double promedio, porcentaje, totalComidasReali = 0;
         String nombreMomento = null, nombreDia = null;
         //INICIO PROCESO
-        for (int i = 1; i <= 7; i++) { //Inicio ciclo para cada dia
-            dia = i;
+        for (int contDias = 1; contDias <= 7; contDias++) { //Inicio ciclo para cada dia
+            dia = contDias;
             switch (dia) {
                 case 1:
                     nombreDia = "LUNES";
@@ -38,8 +38,8 @@ public class ProyectoBimestralFinal {
             int realizadasDia = 0; 
             int omitidasDia = 0;
             //Inicio ciclo para momentos del dia
-            for (int j = 1; j <= 3; j++) {
-                momento = j;
+            for (int contMomento = 1; contMomento <= 3; contMomento++) {
+                momento = contMomento;
                 switch (momento) {
                     case 1:
                         nombreMomento = "desayuno";
